@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        SmartEmotion Admin Panel
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+
+            SmartEmotion Admin
+
+        </div>
+
+        <div class="nav-right">
+
+            <span>
+
+                Administrator
+
+            </span>
+
+            <button
+                id="admin-logout-btn"
+                type="button"
+            >
+
+                Logout
+
+            </button>
+
+        </div>
+
+    </nav>
+
+    <!-- MAIN -->
+
+    <main class="admin-container">
+
+        <h1>
+
+            System Analytics Dashboard
+
+        </h1>
+
+        <!-- ADMIN CARDS -->
+
+        <div class="admin-grid">
+
+            <div class="admin-card">
+
+                <i class="fa-solid fa-users"></i>
+
+                <h2>
+
+                    0
+
+                </h2>
+
+                <p
+                    id="active-users-btn"
+                    style="cursor:pointer;"
+                >
+
+                    Active Students
+
+                </p>
+
+            </div>
+
+            <div class="admin-card">
+
+                <i class="fa-solid fa-face-smile"></i>
+
+                <h2>
+
+                    No Data
+
+                </h2>
+
+                <p>
+
+                    Dominant Emotion
+
+                </p>
+
+            </div>
+
+            <div class="admin-card">
+
+                <i class="fa-solid fa-chart-line"></i>
+
+                <h2>
+
+                    0%
+
+                </h2>
+
+                <p>
+
+                    Average Focus
+
+                </p>
+
+            </div>
+
+            <div class="admin-card">
+
+                <i class="fa-solid fa-server"></i>
+
+                <h2>
+
+                    0
+
+                </h2>
+
+                <p>
+
+                    Total Sessions
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- REPORTS -->
+
+        <section class="admin-report">
+
+            <h2>
+
+                AI Learning Insights
+
+            </h2>
+
+            <div class="report-item">
+
+                High engagement levels detected among students this week.
+
+            </div>
+
+            <div class="report-item">
+
+                Focus levels improved by 12% after adaptive recommendations.
+
+            </div>
+
+            <div class="report-item">
+
+                Most students showed better performance during interactive sessions.
+
+            </div>
+
+        </section>
+
+        <!-- USERS TABLE -->
+
+        <section
+            class="admin-report"
+            id="users-table-section"
+            style="display:none;"
+        >
+
+            <h2>
+                Registered Users
+            </h2>
+
+            <div class="table-container">
+
+                <table class="session-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="users-table-body">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- RECENT SESSIONS -->
+
+        <section class="admin-report">
+
+            <h2>
+                Recent Emotion Sessions
+            </h2>
+
+            <div class="table-container">
+
+                <table class="session-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+                            <th>User</th>
+                            <th>Emotion</th>
+                            <th>Focus</th>
+                            <th>Confidence</th>
+                            <th>Time</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="session-table-body">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+<script>
+
+    /* ADMIN PROTECTION */
+
+    const isAdminLoggedIn =
+
+    localStorage.getItem(
+        'adminLoggedIn'
+    );
+
+    if(
+
+        isAdminLoggedIn !== 'true'
+
+    ){
+
+        alert(
+            'Access Denied'
+        );
+
+        window.location.href =
+        'admin-login.html';
+
+    }
+
+    /* LOAD ANALYTICS */
+
+    async function loadAdminAnalytics(){
+
+        try{
+
+            const response =
+
+            await fetch(
+
+                'http://127.0.0.1:5001/admin_analytics'
+            );
+
+            const data =
+            await response.json();
+
+            const adminCards =
+
+            document.querySelectorAll(
+                '.admin-card h2'
+            );
+
+            adminCards[0].innerText =
+            data.total_users;
+
+            adminCards[1].innerText =
+            data.latest_emotion;
+
+            adminCards[2].innerText =
+            `${data.average_focus}%`;
+
+            adminCards[3].innerText =
+            data.total_sessions;
+
+        }
+
+        catch(error){
+
+            console.log(error);
+
+        }
+
+    }
+
+    loadAdminAnalytics();
+
+    /* LOAD SESSION TABLE */
+
+    async function loadSessionTable(){
+
+        try{
+
+            const response =
+
+            await fetch(
+
+                'http://127.0.0.1:5001/get_sessions'
+            );
+
+            const data =
+            await response.json();
+
+            const tableBody =
+
+            document.getElementById(
+                'session-table-body'
+            );
+
+            tableBody.innerHTML = '';
+
+            data.sessions.forEach(
+
+                session => {
+
+                    const row =
+
+                    document.createElement(
+                        'tr'
+                    );
+
+                    row.innerHTML =
+
+                    `
+                    <td>${session.id}</td>
+                    <td>${session.user_name}</td>
+                    <td>${session.emotion}</td>
+                    <td>${session.focus}%</td>
+                    <td>${session.confidence}</td>
+                    <td>${session.time}</td>
+                    `;
+
+                    tableBody.appendChild(
+                        row
+                    );
+
+                }
+
+            );
+
+        }
+
+        catch(error){
+
+            console.log(error);
+
+        }
+
+    }
+
+    loadSessionTable();
+
+    /* LOAD USERS */
+
+    const activeUsersBtn =
+
+    document.getElementById(
+        'active-users-btn'
+    );
+
+    activeUsersBtn.addEventListener(
+
+        'click',
+
+        async () => {
+
+            const usersSection =
+
+            document.getElementById(
+                'users-table-section'
+            );
+
+            usersSection.style.display =
+            'block';
+
+            try{
+
+                const response =
+
+                await fetch(
+
+                    'http://127.0.0.1:5001/get_users'
+                );
+
+                const data =
+                await response.json();
+
+                const usersTableBody =
+
+                document.getElementById(
+                    'users-table-body'
+                );
+
+                usersTableBody.innerHTML = '';
+
+                data.users.forEach(
+
+                    user => {
+
+                        const row =
+
+                        document.createElement(
+                            'tr'
+                        );
+
+                        row.innerHTML =
+
+                        `
+                        <td>${user.id}</td>
+                        <td>${user.name}</td>
+                        <td>${user.email}</td>
+                        `;
+
+                        usersTableBody.appendChild(
+                            row
+                        );
+
+                    }
+
+                );
+
+            }
+
+            catch(error){
+
+                console.log(error);
+
+            }
+
+        }
+
+    );
+
+    /* ADMIN LOGOUT */
+
+    const adminLogoutBtn =
+
+    document.getElementById(
+        'admin-logout-btn'
+    );
+
+    adminLogoutBtn.onclick = () => {
+
+        localStorage.removeItem(
+            'adminLoggedIn'
+        );
+
+        window.location.href =
+        'admin-login.html';
+
+    }
+
+</script>
+
+</body>
+
+</html>

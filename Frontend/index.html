@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Smart Emotion Learning Platform
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    >
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            SmartEmotion
+        </div>
+
+        <div class="nav-right">
+
+            <span>
+                Welcome, Student
+            </span>
+
+            <button class="logout-btn">
+                Logout
+            </button>
+
+            <button id="theme-toggle">
+
+                🌙 Dark Mode
+
+            </button>
+
+        </div>
+
+    </nav>
+
+    <!-- DASHBOARD -->
+
+    <div class="dashboard-container">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <h3>
+                Dashboard
+            </h3>
+
+            <ul>
+
+                <li id="home-btn">
+                    <i class="fa-solid fa-house"></i>
+                    Home
+                </li>
+
+                <li id="courses-btn">
+                    <i class="fa-solid fa-book"></i>
+                    My Courses
+                </li>
+
+                <li id="analytics-btn">
+                    <i class="fa-solid fa-chart-line"></i>
+                    Emotion Analytics
+                </li>
+
+                <li id="progress-btn">
+                    <i class="fa-solid fa-trophy"></i>
+                    Progress
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-gear"></i>
+                    Settings
+                </li>
+
+            </ul>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <!-- WELCOME CARD -->
+
+            <section
+                class="welcome-card"
+                id="home-section"
+            >
+
+                <h1>
+                    Welcome Back 👋
+                </h1>
+
+                <p>
+                    Your AI learning assistant is ready to help you learn smarter.
+                </p>
+
+                <button
+                    type="button"
+                    id="emotion-page-btn"
+                >
+                    Emotion Insights
+                </button>
+
+            </section>
+
+            <!-- LEARNING STATUS -->
+
+            <section class="top-cards">
+
+                <div class="card">
+
+                    <h2>
+                        Learning Status
+                    </h2>
+
+                    <p id="learning-status">
+                        AI insights will appear here after emotion analysis.
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- ANALYTICS SECTION -->
+
+            <section
+                class="analytics-section"
+                id="analytics-section"
+            >
+
+                <h2>
+                    Emotion Analytics
+                </h2>
+
+                <div class="analytics-grid">
+
+                    <!-- CHART -->
+
+                    <div class="analytics-card">
+
+                        <h3>
+                            Emotion Distribution
+                        </h3>
+
+                        <canvas id="emotionChart"></canvas>
+
+                    </div>
+
+                    <!-- AI RECOMMENDATION -->
+
+                    <div class="analytics-card">
+
+                        <div>
+
+                            <h3>
+                                AI Recommendation
+                            </h3>
+
+                            <p id="ai-recommendation">
+
+                                Start emotion detection to receive AI learning insights.
+
+                            </p>
+
+                        </div>
+
+                        <div class="focus-score">
+
+                            Focus Score:
+
+                            <span id="focus-score">
+                                0%
+                            </span>
+
+                        </div>
+
+                        <!-- REPORT BUTTON -->
+
+                        <button
+                            type="button"
+                            id="download-report-btn"
+                        >
+                            Download Session Report
+                        </button>
+
+                        <!-- CLEAR HISTORY BUTTON -->
+
+                        <button
+                            type="button"
+                            id="clear-history-btn"
+                        >
+                            Clear Session History
+                        </button>
+
+                    </div>
+
+                    <!-- BACKEND ANALYTICS -->
+
+                    <div class="analytics-card">
+
+                        <h3>
+                            Backend Session Analytics
+                        </h3>
+
+                        <p id="backend-total">
+
+                            Total Sessions: 0
+
+                        </p>
+
+                        <p id="backend-latest">
+
+                            Latest Emotion: Waiting
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ADAPTIVE LEARNING -->
+
+            <section class="adaptive-section">
+
+                <h2>
+                    Adaptive Learning Engine
+                </h2>
+
+                <div class="adaptive-card">
+
+                    <h3 id="adaptive-title">
+
+                        Waiting for emotion analysis...
+
+                    </h3>
+
+                    <p id="adaptive-description">
+
+                        AI-based learning recommendations will appear here.
+
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- EMOTION HISTORY -->
+
+            <div
+                class="history-section"
+                id="progress-section"
+            >
+
+                <h2>
+                    Recent Emotion Activity
+                </h2>
+
+                <div id="history-list">
+
+                    <div class="history-item">
+                        Waiting for emotion data...
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- COURSES -->
+
+            <section
+                class="courses-section"
+                id="courses-section"
+            >
+
+                <h2>
+                    Your Courses
+                </h2>
+
+                <div class="course-cards">
+
+                    <!-- COURSE 1 -->
+
+                    <div class="course-card">
+
+                        <h3>
+                            Machine Learning
+                        </h3>
+
+                        <p>
+                            75% Completed
+                        </p>
+
+                        <div class="progress-bar">
+
+                            <div
+                                class="progress-fill"
+                                style="width:75%;"
+                            ></div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- COURSE 2 -->
+
+                    <div class="course-card">
+
+                        <h3>
+                            Web Development
+                        </h3>
+
+                        <p>
+                            60% Completed
+                        </p>
+
+                        <div class="progress-bar">
+
+                            <div
+                                class="progress-fill"
+                                style="width:60%;"
+                            ></div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- COURSE 3 -->
+
+                    <div class="course-card">
+
+                        <h3>
+                            Data Structures
+                        </h3>
+
+                        <p>
+                            90% Completed
+                        </p>
+
+                        <div class="progress-bar">
+
+                            <div
+                                class="progress-fill"
+                                style="width:90%;"
+                            ></div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- EMOTION PAGE -->
+
+    <div
+        class="emotion-page"
+        id="emotion-page"
+    >
+
+        <div class="emotion-page-content">
+
+            <h1>
+                Live Emotion Detection
+            </h1>
+
+            <p>
+                AI-powered real-time emotion analysis
+            </p>
+
+            <!-- BUTTONS -->
+
+            <div class="emotion-buttons">
+
+                <button
+                    type="button"
+                    id="start-btn"
+                >
+                    Start Detection
+                </button>
+
+                <button
+                    type="button"
+                    id="stop-btn"
+                >
+                    Stop Detection
+                </button>
+
+                <button
+                    type="button"
+                    id="back-btn"
+                >
+                    Back to Dashboard
+                </button>
+
+            </div>
+
+            <!-- EMOTION RESULT -->
+
+            <div class="emotion-result">
+
+                <h2>
+                    Current Emotion
+                </h2>
+
+                <div
+                    class="loader"
+                    id="loader"
+                ></div>
+
+                <div id="emotion-text">
+                    Waiting...
+                </div>
+
+                <p id="detection-status">
+                    Ready to Start detection
+                </p>
+
+            </div>
+
+            <!-- WEBCAM -->
+
+            <div class="webcam-box">
+
+                <video
+                    id="video"
+                    autoplay
+                    playsinline
+                ></video>
+
+                <canvas
+                    id="canvas"
+                    style="display:none;"
+                ></canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- MAIN SCRIPT -->
+
+    <script defer src="script.js"></script>
+
+    <!-- LOGIN PROTECTION -->
+
+    <script>
+
+        const isUserLoggedIn =
+
+        localStorage.getItem(
+            'userLoggedIn'
+        );
+
+        if(
+
+            isUserLoggedIn !== 'true'
+
+        ){
+
+            alert(
+                'Please Login First'
+            );
+
+            window.location.href =
+            'login.html';
+
+        }
+
+    </script>
+
+</body>
+
+</html>
